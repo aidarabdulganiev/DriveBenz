@@ -1,1 +1,337 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<title>DriveBenz</title>
+<style>
+:root {
+  --red:#ed2638;
+  --bg:#090a0d;
+  --panel:rgba(255,255,255,.075);
+  --muted:#92949d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.hero{
+  min-height:100svh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:55px 22px 35px;
+  background:
+  linear-gradient(180deg,rgba(0,0,0,.2),#090a0d 96%),
+  radial-gradient(ellipse at 70% 40%,#4b1720 0%,#171015 40%,#090a0d 75%);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.05),transparent 65%);
+  animation:light 7s infinite linear;
+}
+@keyframes light{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.top,.hero-content,.car-art{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--red)}
+.icon-btn{
+  border:1px solid #ffffff25;background:#ffffff12;color:white;
+  border-radius:15px;padding:12px 15px;backdrop-filter:blur(15px)
+}
+.hero-content{margin-top:auto;margin-bottom:10px}
+.eyebrow{color:var(--red);font-size:11px;letter-spacing:4px;font-weight:800}
+h1{font-size:clamp(42px,12vw,70px);line-height:.95;margin:14px 0;font-weight:900}
+.hero p{color:#aaa;font-size:14px}
+.car-art{height:190px;display:flex;align-items:center;justify-content:center}
+.car-art svg{width:100%;max-width:500px;filter:drop-shadow(0 18px 22px #000)}
+.scroll-hint{position:relative;z-index:1;text-align:center;color:#777;font-size:11px;letter-spacing:2px}
+section{padding:30px 19px}
+.section-title{font-size:23px;font-weight:850;margin:0 0 18px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{
+  background:var(--panel);border:1px solid #ffffff12;
+  border-radius:21px;padding:18px;backdrop-filter:blur(18px);
+}
+.stat-label{font-size:12px;color:#999}
+.stat-value{font-size:27px;font-weight:850;margin-top:8px}
+.stat-value small{font-size:13px;color:#aaa}
+.red{color:var(--red)}
+.field{margin:13px 0}
+.field label{display:block;color:#aaa;font-size:12px;margin-bottom:8px}
+.field input{
+  width:100%;padding:14px;border-radius:13px;
+  border:1px solid #ffffff20;background:#111318;color:white;outline:none;
+}
+.primary{
+  width:100%;border:0;border-radius:14px;padding:15px;
+  color:white;background:var(--red);font-weight:800;margin-top:8px;
+}
+.secondary{
+  border:1px solid #ffffff25;border-radius:12px;padding:11px 14px;
+  background:#ffffff0c;color:white;
+}
+.car-item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.car-item strong{display:block;font-size:15px}
+.car-item small{color:#999}
+.tabs{
+  position:fixed;bottom:12px;left:12px;right:12px;z-index:5;
+  display:flex;justify-content:space-around;gap:5px;
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+  border:1px solid #ffffff20;border-radius:20px;
+  background:rgba(20,21,26,.88);backdrop-filter:blur(25px);
+}
+.tabs button{
+  flex:1;border:0;background:transparent;color:#999;
+  font-size:10px;padding:7px 2px;
+}
+.tabs button b{display:block;font-size:19px;margin-bottom:4px}
+.tabs button.active{color:var(--red)}
+.page{display:none;padding-bottom:110px}
+.page.active{display:block}
+.hidden{display:none!important}
+.footer{text-align:center;color:#666;font-size:11px;padding:25px}
+@media (orientation:landscape) and (min-width:650px){
+ .hero{min-height:100svh;padding:25px 6vw}
+ .hero-content{margin-left:4vw}
+ .car-art{position:absolute;right:5%;top:20%;width:48%;height:55%}
+ .hero h1{font-size:55px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ section{max-width:1000px;margin:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="home">
+  <div class="top">
+    <div class="logo">DRIVE<span>BENZ</span></div>
+    <button class="icon-btn" onclick="showPage('garage')">⌖ ГАРАЖ</button>
+  </div>
+
+  <div class="car-art">
+    <svg viewBox="0 0 600 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M75 151 L105 117 L188 94 L245 49 Q260 37 284 37 L397 43 Q425 47 446 77 L503 111 L541 128 L551 157 L529 176 L72 176 Z" fill="#17191e" stroke="#a9abb3" stroke-width="3"/>
+      <path d="M201 91 L259 52 Q270 46 287 46 L389 52 Q411 54 428 83 L446 103 L190 103Z" fill="#242a32" stroke="#8c929c" stroke-width="2"/>
+      <path d="M277 48 L270 101 M390 54 L409 101" stroke="#707780" stroke-width="2"/>
+      <path d="M91 130 L164 114 L181 128 L167 139 L91 143Z" fill="#ed2638"/>
+      <path d="M476 119 L527 136 L533 148 L481 143Z" fill="#ed2638"/>
+      <path d="M185 174 A38 38 0 1 0 261 174 A38 38 0 1 0 185 174" fill="#08090c" stroke="#666" stroke-width="5"/>
+      <path d="M416 174 A38 38 0 1 0 492 174 A38 38 0 1 0 416 174" fill="#08090c" stroke="#666" stroke-width="5"/>
+      <circle cx="223" cy="174" r="17" fill="#777" stroke="#bbb" stroke-width="3"/>
+      <circle cx="454" cy="174" r="17" fill="#777" stroke="#bbb" stroke-width="3"/>
+      <path d="M70 191 H550" stroke="#ed2638" stroke-opacity=".5" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow">YOUR ROAD. YOUR RULES.</div>
+    <h1>DRIVE<br><span class="red">YOUR</span> WAY.</h1>
+    <p>Контролируй топливо. Планируй поездки. Следи за автомобилем.</p>
+    <button class="secondary" onclick="document.getElementById('dashboard').scrollIntoView()">ОТКРЫТЬ ПАНЕЛЬ ↓</button>
+  </div>
+  <div class="scroll-hint">ПРОКРУТИ ВНИЗ</div>
+</header>
+
+<main>
+<section id="dashboard">
+  <div class="section-title">Панель автомобиля</div>
+  <div class="grid">
+    <div class="panel">
+      <div class="stat-label">Топливо в баке</div>
+      <div class="stat-value"><span id="fuelStat">30</span><small> л</small></div>
+    </div>
+    <div class="panel">
+      <div class="stat-label">Запас хода</div>
+      <div class="stat-value"><span id="rangeStat">300</span><small> км</small></div>
+    </div>
+    <div class="panel">
+      <div class="stat-label">Расход топлива</div>
+      <div class="stat-value"><span id="consStat">10</span><small> л/100</small></div>
+    </div>
+    <div class="panel">
+      <div class="stat-label">Автомобиль</div>
+      <div class="stat-value" style="font-size:19px" id="currentCar">BMW</div>
+    </div>
+  </div>
+</section>
+
+<section id="fuel">
+  <div class="section-title">Расчёт поездки</div>
+  <div class="panel">
+    <div class="field">
+      <label>Количество топлива в баке (л)</label>
+      <input id="fuelInput" type="number" value="30" min="0">
+    </div>
+    <div class="field">
+      <label>Средний расход (л/100 км)</label>
+      <input id="consInput" type="number" value="10" min="0.1" step="0.1">
+    </div>
+    <div class="field">
+      <label>Расстояние поездки (км)</label>
+      <input id="distanceInput" type="number" placeholder="Например, 250">
+    </div>
+    <button class="primary" onclick="calculate()">РАССЧИТАТЬ</button>
+    <div class="panel" style="margin-top:15px">
+      <div class="stat-label">Результат расчёта</div>
+      <div class="stat-value red" id="result">300 км</div>
+      <p class="muted" id="tripInfo">Доступный запас хода</p>
+    </div>
+  </div>
+</section>
+
+<section id="garage">
+  <div class="section-title">Мой гараж</div>
+  <div id="carList" class="panel">
+    <div class="car-item">
+      <div><strong>BMW</strong><small>Основной автомобиль</small></div>
+      <span class="red">●</span>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:13px">
+    <div class="section-title" style="font-size:18px">Добавить автомобиль</div>
+    <div class="field">
+      <label>Марка и модель</label>
+      <input id="carName" placeholder="Например, BMW 320i">
+    </div>
+    <div class="field">
+      <label>Объём бака (л)</label>
+      <input id="tankInput" type="number" placeholder="60">
+    </div>
+    <div class="field">
+      <label>Расход (л/100 км)</label>
+      <input id="carConsInput" type="number" placeholder="8.5" step="0.1">
+    </div>
+    <button class="primary" onclick="addCar()">ДОБАВИТЬ В ГАРАЖ</button>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="section-title">Статистика</div>
+  <div class="panel">
+    <div class="stat-label">Расчётный запас хода</div>
+    <div class="stat-value red" id="statsRange">300 км</div>
+    <p class="muted">Данные обновляются при изменении топлива и расхода.</p>
+  </div>
+</section>
+
+<section id="settings">
+  <div class="section-title">Настройки</div>
+  <div class="panel">
+    <div class="field">
+      <label>Установить собственное фото на фон</label>
+      <input type="file" id="bgUpload" accept="image/*">
+    </div>
+    <button class="secondary" onclick="resetBackground()">Вернуть стандартный фон</button>
+    <p class="muted">Фото сохраняется на этом устройстве.</p>
+  </div>
+</section>
+</main>
+
+<nav class="tabs">
+  <button class="active" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+  <button onclick="showPage('garage',this)"><b>▣</b>Гараж</button>
+  <button onclick="showPage('stats',this)"><b>◷</b>Статистика</button>
+  <button onclick="showPage('settings',this)"><b>⚙</b>Настройки</button>
+</nav>
+
+<script>
+let cars = JSON.parse(localStorage.getItem('driveCars') || '[]');
+
+function update(){
+ const fuel = Number(document.getElementById('fuelInput').value) || 0;
+ const cons = Number(document.getElementById('consInput').value) || 1;
+ const range = Math.round(fuel / cons * 100);
+ document.getElementById('fuelStat').textContent=fuel;
+ document.getElementById('consStat').textContent=cons;
+ document.getElementById('rangeStat').textContent=range;
+ document.getElementById('statsRange').textContent=range+' км';
+ document.getElementById('result').textContent=range+' км';
+}
+function calculate(){
+ update();
+ const fuel=Number(document.getElementById('fuelInput').value)||0;
+ const cons=Number(document.getElementById('consInput').value)||1;
+ const distance=Number(document.getElementById('distanceInput').value)||0;
+ const needed=distance*cons/100;
+ const left=fuel-needed;
+ document.getElementById('result').textContent=left>=0?'Остаток '+left.toFixed(1)+' л':'Не хватает '+Math.abs(left).toFixed(1)+' л';
+ document.getElementById('tripInfo').textContent=left>=0?'Топлива должно хватить на поездку':'Нужно дозаправиться перед поездкой';
+}
+function showPage(id,btn){
+ if(id==='home'){
+  document.getElementById('home').scrollIntoView({behavior:'smooth'});
+ }else{
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+ }
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function addCar(){
+ const name=document.getElementById('carName').value.trim();
+ const tank=Number(document.getElementById('tankInput').value);
+ const cons=Number(document.getElementById('carConsInput').value);
+ if(!name||tank<=0||cons<=0){alert('Заполни все поля корректно');return}
+ cars.push({name,tank,cons});
+ localStorage.setItem('driveCars',JSON.stringify(cars));
+ renderCars();
+ document.getElementById('carName').value='';
+ document.getElementById('tankInput').value='';
+ document.getElementById('carConsInput').value='';
+}
+function renderCars(){
+ const list=document.getElementById('carList');
+ list.innerHTML='';
+ cars.forEach((car,i)=>{
+  const item=document.createElement('div');
+  item.className='car-item';
+  const info=document.createElement('div');
+  const title=document.createElement('strong');
+  title.textContent=car.name;
+  const details=document.createElement('small');
+  details.textContent='Бак: '+car.tank+' л · Расход: '+car.cons+' л/100 км';
+  info.append(title,details);
+  const remove=document.createElement('button');
+  remove.className='secondary';
+  remove.textContent='Удалить';
+  remove.onclick=()=>{cars.splice(i,1);localStorage.setItem('driveCars',JSON.stringify(cars));renderCars()};
+  item.append(info,remove);
+  list.append(item);
+ });
+}
+document.getElementById('bgUpload').addEventListener('change',function(e){
+ const file=e.target.files[0];
+ if(!file)return;
+ if(file.size>5*1024*1024){alert('Выбери фото размером до 5 МБ');return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  localStorage.setItem('driveBackground',reader.result);
+  applyBackground(reader.result);
+ };
+ reader.readAsDataURL(file);
+});
+function applyBackground(src){
+ document.querySelector('.hero').style.backgroundImage=
+ 'linear-gradient(180deg,rgba(0,0,0,.25),#090a0d 96%),url("'+src+'")';
+ document.querySelector('.hero').style.backgroundSize='cover';
+ document.querySelector('.hero').style.backgroundPosition='center';
+}
+function resetBackground(){
+ localStorage.removeItem('driveBackground');
+ document.querySelector('.hero').style.backgroundImage='';
+}
+document.getElementById('fuelInput').addEventListener('input',update);
+document.getElementById('consInput').addEventListener('input',update);
+const savedBg=localStorage.getItem('driveBackground');
+if(savedBg)applyBackground(savedBg);
+renderCars();
+update();
+</script>
+</body>
+</html>
